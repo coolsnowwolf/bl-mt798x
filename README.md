@@ -18,10 +18,25 @@ eg: SOC=mt7981 BOARD=360t7 ./build.sh
 eg: SOC=mt7981 BOARD=wr30u MULTI_LAYOUT=1 ./build.sh
 eg: SOC=mt7981 BOARD=cmcc_rax3000m-emmc ./build.sh
 eg: SOC=mt7986 BOARD=redmi_ax6000 MULTI_LAYOUT=1 ./build.sh
+eg: SOC=mt7986 BOARD=ikuai_ik-q6000 MULTI_LAYOUT=1 ./build.sh
 eg: SOC=mt7986 BOARD=jdcloud_re-cp-03 ./build.sh
 ```
 
 ---
+
+### iKuai IK-Q6000 multi-layout U-Boot
+
+Both layouts in the same FIP start `ubi` at `0x580000` and preserve the
+BL2, u-boot-env, Factory and FIP offsets.
+
+| Web recovery layout | UBI size | Partitions after UBI |
+|---|---|---|
+| `default` (stock) | 64 MiB | panic_oops, ikuai_cfg, ikuai_log |
+| `ubi-114m5` | 114.5 MiB | None |
+
+Back up all four partitions before switching layouts. Writing the larger
+UBI can erase the original configuration and logs. Use firmware with a
+matching kernel partition map.
 
 ### xiaomi-wr30u multi-layout uboot firmware compatibility
 |Firmware type|uboot (default)|uboot (immortalwrt-112m)|uboot (qwrt)|
